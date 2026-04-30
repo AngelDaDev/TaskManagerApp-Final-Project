@@ -1,0 +1,94 @@
+﻿@model IEnumerable<TaskManagerApp.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="row  mb-3">
+    <h1 class="col">Tasks</h1>
+    <p class="col text-end my-2">
+        <a asp-action="Create" class="btn btn-success" title="Create a new Task"><i class="bi bi-plus"></i>&nbsp;New</a>
+    </p>
+</div>
+<table class="table table-hover align-middle">
+    <thead class="table-secondary">
+        <tr>
+            <th>
+                Owner
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                Due
+            </th>
+            <th>
+                Complete
+            </th>
+            <th>
+                Assigned To
+            </th>
+            <th>Project</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @if (item.IsCompleted)
+                    {
+                        <span class="text-decoration-line-through">@Html.DisplayFor(modelItem => item.TaskUser.GetFullName)</span>
+                    }
+                    else
+                    {
+                        @Html.DisplayFor(modelItem => item.TaskUser.GetFullName)
+                    }
+                </td>
+                <td>
+                    @if (item.IsCompleted)
+                    {
+                        <span class="text-decoration-line-through">@Html.DisplayFor(modelItem => item.Title)</span>
+
+                    }
+                    else
+                    {
+                        @Html.DisplayFor(modelItem => item.Title)
+                    }
+                </td>
+                <td>
+                    @if (item.IsCompleted)
+                    {
+                        <span class="text-decoration-line-through">@Html.DisplayFor(modelItem => item.DueDate)</span>
+                    }
+                    else
+                    {
+                        @Html.DisplayFor(modelItem => item.DueDate)
+                    }
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IsCompleted)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.AssignedUser.GetFullName)
+                </td>
+                <td>
+                    @if(item.Project != null)
+                    {
+                        <a asp-controller="Projects" asp-action="Details" asp-route-id="@item.ProjectId">@item.Project.Name</a>
+                    }
+                    else
+                    {
+                        <span>N/A</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-primary" title="View Details"><i class="bi bi-arrow-right"></i></a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning" title="Edit"><i class="bi bi-pencil"></i></a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" title="Delete"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

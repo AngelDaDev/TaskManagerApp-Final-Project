@@ -1,0 +1,44 @@
+﻿@model TaskManagerApp.Models.Project
+
+@{
+    ViewData["Title"] = "Edit";
+}
+<div class="row">
+    <h1 class="col">Edit Project</h1>
+    <div class="col text-end mt-4">
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to Projects</a>
+    </div>
+</div>
+<hr />
+<div class="container  d-flex justify-content-center">
+    <div class="card shadow w-50">
+        <form asp-action="Edit" class="card-body">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="OwnerId"/>
+            <div class="form-group my-2">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group  my-2">
+                <label asp-for="Description" class="control-label"></label>
+                <input asp-for="Description" class="form-control" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group  my-2">
+                <label class="control-label">Edit Team Members</label>
+                <select name="selectMembers" class="form-select" asp-items="ViewBag.AllUsers" multiple="multiple" style="height: 150px;"></select>
+                <small class="form-text text-muted">Press [ctrl] ([cmd] on Mac) to select multiple</small>
+            </div>
+            
+            <div class="form-group  mt-4 text-center ">
+                <input type="submit" value="Save" class="btn btn-primary w-75" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

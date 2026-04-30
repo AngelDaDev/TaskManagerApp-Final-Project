@@ -1,0 +1,57 @@
+﻿@model TaskManagerApp.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Create";
+}
+<div class="row">
+    <h1 class="col">New Task</h1>
+    <div class="col text-end mt-4">
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to Tasks</a>
+    </div>
+</div>
+<hr />
+<div class="container d-flex justify-content-center">
+    <div class="card shadow-sm w-50">
+        <div class="card-body">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                
+                <div class="form-group my-2">
+                    <label asp-for="Title" class="control-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="form-group my-2">
+                    <label asp-for="DueDate" class="control-label">Due </label>
+                    <input asp-for="DueDate" class="form-control" />
+                    <span asp-validation-for="DueDate" class="text-danger"></span>
+                </div>
+                <div class="form-group form-check my-2">
+                    <label class="form-check-label">
+                        <input class="form-check-input" asp-for="IsCompleted" />Complete
+                    </label>
+                </div>
+                <div class="form-group my-2">
+                    <label asp-for="ProjectId" class="control-label">Add to Project</label>
+                    <select asp-for="ProjectId" class="form-select" asp-items="ViewBag.ProjectId">
+                        <option value="">No Project Selected</option>
+                    </select>
+                </div>
+                <div class="form-group my-2">
+                    <label asp-for="AssignedUserId" class="control-label">Assigned To</label>
+                    <select asp-for="AssignedUserId" class="form-select" asp-items="ViewBag.AssignedUserId"></select>
+                </div>
+                <div class="form-group mt-4 text-center">
+                    <input type="submit" value="Create" class="btn btn-primary w-75" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

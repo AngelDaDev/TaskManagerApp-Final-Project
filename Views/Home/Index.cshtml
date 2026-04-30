@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-1">Taskr</h1>
+    <div class="d-flex justify-content-center">
+        <a class="nav-link   mx-3" asp-area="" asp-controller="TaskItems" asp-action="Index">
+            <div class="card text-dark  card-hover bg-info-subtle">
+                <div class="card-body text-center display-2 align-content-center" style="height:200px; width:300px">Tasks</div>
+            </div>
+        </a>
+        <a class="nav-link text-dark mx-3" asp-area="" asp-controller="Projects" asp-action="Index">
+            <div class="card text-white card-hover" style="background-color: lightcoral">
+                <div class="card-body text-center display-2 align-content-around" style="height:200px; width:300px">Projects</div>
+            </div>
+        </a>
+    </div>
+</div>

@@ -1,0 +1,91 @@
+﻿@model TaskManagerApp.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Details";
+}
+<div>
+    <div class="row p-2">
+        <h1 class="col">Task Details</h1>
+        <div class="col text-end align-content-center">
+            <a asp-action="Edit" class="btn btn-warning" asp-route-id="@Model?.Id">Edit</a>
+            <a asp-action="Index" class="btn btn-outline-secondary">Back to Tasks</a>
+        </div>
+    </div>
+    <hr />
+    <div class="container  d-flex justify-content-center">
+        <ul class="list-group w-50">
+            <li class="list-group-item w-100">
+                <div class="row">
+                    <span class="col-sm-3 fw-bold text-end">
+                        Task Owner
+                    </span>
+                    <span class="col-sm-5 offset-sm-3">
+                        @Html.DisplayFor(model => model.TaskUser.GetFullName)
+                    </span>
+                </div>
+            </li>
+            <li class="list-group-item w-100">
+                <div class="row">
+                    <span class="col-sm-3 fw-bold text-end">
+                        Title
+                    </span>
+                    <span class="col-sm-5 offset-sm-3">
+                        @Html.DisplayFor(model => model.Title)
+                    </span>
+                </div>
+            </li>
+            <li class="list-group-item w-100">
+                <div class="row">
+                    <span class="col-sm-3 fw-bold text-end">
+                        Due
+                    </span>
+                    <span class="col-sm-5 offset-sm-3">
+                        @Model?.DueDate.ToShortDateString()
+                    </span>
+                </div>
+            </li>
+            <li class="list-group-item w-100">
+                <div class="row">
+                    <span class="col-sm-3 fw-bold text-end">
+                        Complete
+                    </span>
+                    <span class="col-sm-5 offset-sm-3">
+                        @Html.DisplayFor(model => model.IsCompleted)
+                    </span>
+                </div>
+            </li>
+            <li class="list-group-item w-100">
+                <div class="row">
+                    <span class="col-sm-3 fw-bold text-end">
+                        Assigned To
+                    </span>
+                    <span class="col-sm-5 offset-sm-3">
+                        @Model.AssignedUser?.FirstName @Model.AssignedUser?.LastName
+                    </span>
+                </div>
+            </li>
+            <li class="list-group-item w-100">
+                <div class="row">
+                    <span class="col-sm-3 fw-bold text-end">
+                       Project
+                    </span>
+                    <span class="col-sm-5 offset-sm-3">
+                        @if(Model.ProjectId != null)
+                        {
+                            <a asp-controller="Projects" asp-action="Details" asp-route-id="@Model.ProjectId">Go to Project</a>
+                            
+                        }
+                        else
+                        {
+                            <span></span>
+                        }
+                        
+                    </span>
+                </div>
+            </li>
+
+        </ul>
+    </div>
+</div>
+<div>
+</div>
